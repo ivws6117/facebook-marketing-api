@@ -13,7 +13,7 @@ import (
 	"testing"
 
 	"github.com/go-kit/log"
-	"github.com/justwatch/facebook-marketing-api-golang-sdk/fb"
+	"github.com/ivws6117/facebook-marketing-api/fb"
 )
 
 func TestGetInstagramPermalinksByMediaIDs(t *testing.T) {

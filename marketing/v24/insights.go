@@ -10,7 +10,7 @@ import (
 
 	"github.com/go-kit/log"
 	"github.com/go-kit/log/level"
-	"github.com/justwatch/facebook-marketing-api-golang-sdk/fb"
+	"github.com/ivws6117/facebook-marketing-api/fb"
 )
 
 // InsightsService contains all methods for working on audiences.
@@ -240,6 +240,7 @@ func (ir *InsightsRequest) generateReportDirect(ctx context.Context, c chan<- In
 type Insight struct {
 	AccountID                        string                 `json:"account_id"`
 	Actions                          ActionTypeValue        `json:"actions"`
+	ActionValues                     ActionTypeValue        `json:"action_values"`
 	AdsetID                          string                 `json:"adset_id"`
 	AdID                             string                 `json:"ad_id"`
 	Objective                        string                 `json:"objective"`

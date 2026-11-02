@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/PuerkitoBio/goquery"
-	"github.com/justwatch/facebook-marketing-api-golang-sdk/fb"
+	"github.com/ivws6117/facebook-marketing-api/fb"
 	"golang.org/x/sync/errgroup"
 )
 
