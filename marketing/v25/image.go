@@ -54,7 +54,7 @@ func (is *ImageService) ReadList(ctx context.Context, act string, res chan<- Ima
 }
 
 // Upload uploads an image to Facebook.
-func (is *ImageService) Upload(ctx context.Context, act, name string, r io.Reader) (*Image, error) {
+func (is *ImageService) Upload(ctx context.Context, act string, r io.Reader) (*Image, error) {
 	imgBuf := &bytes.Buffer{}
 	base64Encoder := base64.NewEncoder(base64.StdEncoding, imgBuf)
 	_, err := io.Copy(base64Encoder, r)
@@ -62,6 +62,7 @@ func (is *ImageService) Upload(ctx context.Context, act, name string, r io.Reade
 		return nil, err
 	}
 	base64Encoder.Close()
+	// bytes is fixed parameter name for the image data
 	req := map[string]string{
 		"bytes": imgBuf.String(),
 	}
@@ -71,7 +72,7 @@ func (is *ImageService) Upload(ctx context.Context, act, name string, r io.Reade
 		return nil, err
 	}
 
-	im := resp.Images[name]
+	im := resp.Images["bytes"]
 	if im == nil {
 		return nil, errors.New("did not get image metadata response")
 	}
