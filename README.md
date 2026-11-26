@@ -29,7 +29,7 @@ The SDK supports crud operations for the following entities:
 - service
 
 ### Version Support 
-v16, v19, v22, v24
+v16, v19, v22, v24, v25
 
 ## Usage
 
@@ -39,11 +39,11 @@ We assume you already have a Facebook Developer account and configured an `acces
 
 ```go
 import(
-	"github.com/ivws6117/facebook-marketing-api/marketing/v24"
+	"github.com/ivws6117/facebook-marketing-api/marketing/v25"
 )
 
 func main(){
-	fbService, _ := v24.New(l, accessToken, appSecret)
+	fbService, _ := v25.New(l, accessToken, appSecret)
 	
 	// [Code snippets from other example below go here]
 }
@@ -52,7 +52,7 @@ func main(){
 ### Create a campaign
 
 ```go
-c := v24.Campaign{
+c := v25.Campaign{
 	// Populate struct values
 }
 id, _ := fbService.Campaigns.Create(ctx, c)
@@ -112,7 +112,7 @@ report.Level("adset").
 			DatePreset("lifetime") // the time period for the report
 
 // pass a channel which gets populated with results
-ch := make(chan v24.Insight)
+ch := make(chan v25.Insight)
 nRecords,_ := report.GenerateReport(ctx,ch)
 
 //range over the channel to get Insight objects
