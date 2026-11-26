@@ -63,10 +63,9 @@ id, _ := fbService.Campaigns.Create(ctx, c)
 ```go
 accountID := "[account id]"
 imagePath := "[path to image]"
-imageName := "[image name]"
 
 file, _ := os.Open(imagePath)
-im, _ := fbService.Images.Upload(context.Background(), accountID,imageName, file)
+im, _ := fbService.Images.Upload(context.Background(), accountID, file)
 
 // You now can access the ID of the uploaded image via im.ID
 fmt.Println("Uploaded image has id: ", im.ID)
@@ -78,7 +77,8 @@ videoPath := "[path to video]"
 videoName := "[video name]"
 
 file, _ := os.Open(videoPath)
-vid, _ := fbService.Videos.Upload(context.Background(), accountID, videoName, file)
+fileInfo, _ := file.Stat()
+vid, _ := fbService.Videos.Upload(context.Background(), accountID, videoName, fileInfo.Size(), file)
 
 // You now can access the ID of the uploaded video via vid.ID
 fmt.Println("Uploaded video has id: ", vid.ID)
